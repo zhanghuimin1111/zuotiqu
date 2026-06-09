@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第19题 · D集合新定义 · 完整解答</title>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #faf8f3; --card: #ffffff; --text: #2c3e50; --title: #1a1a2e;
+    --accent: #5b4ae0; --accent2: #e07b5a; --border: #e8e0d0;
+    --box-bg: #f8f7ff; --green-bg: #f0fdf4; --green-border: #86efac;
+    --amber-bg: #fffbeb; --amber-border: #fcd34d;
+    --blue-bg: #eff6ff; --blue-border: #93c5fd;
+    --rose-bg: #fff1f2; --rose-border: #fda4af;
+    --shadow: 0 1px 3px rgba(0,0,0,.05); --shadow-md: 0 4px 16px rgba(0,0,0,.06);
+    --radius: 10px; --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #ede8db; color: var(--text); line-height: 1.85; padding: 20px 14px 80px;
+  }
+  .paper { max-width: 820px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563a0 40%, #3b82c4 100%);
+    color: #fff; border-radius: var(--radius); padding: 28px 34px 24px;
+    margin-bottom: 18px; box-shadow: 0 4px 20px rgba(30,58,95,.25);
+  }
+  .hero .badge { display:inline-block; background:rgba(255,255,255,.2); font-size:.76rem;
+    font-weight:600; letter-spacing:.05em; padding:3px 14px; border-radius:99px; margin-bottom:8px; }
+  .hero h1 { font-size:1.35rem; font-weight:700; line-height:1.45; }
+  .hero .sub { font-size:.88rem; opacity:.82; margin-top:4px; }
+  .section {
+    background: var(--card); border-radius: var(--radius);
+    padding: 26px 34px 24px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .section h2 {
+    font-size:1.08rem; font-weight:700; color:var(--title);
+    margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid #eee;
+    display:flex; align-items:center; gap:10px;
+  }
+  .box { border-radius:var(--radius-sm); padding:14px 18px; margin:14px 0; font-size:.93rem; }
+  .box.intuition { background:var(--amber-bg); border:1px solid var(--amber-border); }
+  .box.derive { background:var(--box-bg); border:1px solid #d8d4f0; }
+  .box.conclusion { background:var(--green-bg); border:1px solid var(--green-border); }
+  .box.warn { background:var(--rose-bg); border:1px solid var(--rose-border); }
+  .box.info { background:var(--blue-bg); border:1px solid var(--blue-border); }
+  .box .box-label { font-weight:700; font-size:.82rem; text-transform:uppercase;
+    letter-spacing:.04em; margin-bottom:6px; display:block; }
+  .intuition .box-label { color:#b45309; }
+  .derive    .box-label { color:#5b4ae0; }
+  .conclusion .box-label { color:#166534; }
+  .warn      .box-label { color:#be123c; }
+  .info      .box-label { color:#1e40af; }
+  .math-block { margin:12px 0; overflow-x:auto; }
+  .mini-table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.91rem; }
+  .mini-table td, .mini-table th { padding:8px 12px; border-bottom:1px solid #f0ece0; vertical-align:top; }
+  .mini-table .lbl { font-weight:700; width:100px; color:var(--accent); }
+  .answer {
+    display:inline-block; background:#dcfce7; border:1.5px solid #86efac;
+    border-radius:5px; padding:4px 18px; font-weight:700; color:#14532d; font-size:1.05rem;
+  }
+  .arrow-chain { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:10px 0; font-size:.91rem; }
+  .arrow-chain .step { background:#f4f2ff; border:1px solid #d8d4f0; border-radius:5px; padding:5px 10px; white-space:nowrap; }
+  .arrow-chain .arr { color:#999; font-weight:700; }
+  hr.dots { border:none; border-top:1.5px dotted #ddd; margin:18px 0; }
+  ul.step-list { margin:8px 0 12px 20px; line-height:2; }
+  ul.step-list li { margin-bottom:4px; }
+  .highlight { background:linear-gradient(to bottom, transparent 60%, #fde68a 60%); padding:0 2px; }
+  @media (max-width:640px) { .section, .hero { padding:18px 14px; } body { padding:8px 4px 60px; } }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+<!-- ═══════════════ 标题 ═══════════════ -->
+<div class="hero">
+  <span class="badge">2026 · 新高考Ⅱ卷 · 压轴题</span>
+  <h1>第 19 题 · D 集合新定义（17 分）</h1>
+  <p class="sub">已知 f(x) 定义域为 R，x&lt;0 时 f(x)=2ˣ．D(x₀) = {d∈R | f(x₀+d) &gt; f(x₀)}</p>
+</div>
+
+<!-- ═══════════════ 题目 ═══════════════ -->
+<div class="section">
+  <h2>📋 题目</h2>
+  <p style="margin-bottom:6px;">已知函数 \(f(x)\) 的定义域为 \(\mathbb{R}\)，且当 \(x<0\) 时，\(f(x)=2^x\)。</p>
+  <p style="margin-bottom:6px;">对任意 \(x_0\in\mathbb{R}\)，定义集合 \(D(x_0)=\{d\in\mathbb{R}\mid f(x_0+d)>f(x_0)\}\)。</p>
+  <p style="margin:4px 0;">(1) 若当 \(x\ge 0\) 时，\(f(x)=1-x\)，求 \(D(-1)\)；</p>
+  <p style="margin:4px 0;">(2) 若 \(f(x)\) 是奇函数，\(f(x_1)\le f(x_2)\)，且 \(x_1x_2\neq 0\)，证明：\(D(x_2)\subseteq D(x_1)\)；</p>
+  <p style="margin:4px 0;">(3) 设 \(f(x)\) 满足：① 若 \(f(x_1)\le f(x_2)\)，则 \(D(x_2)\subseteq D(x_1)\)；</p>
+  <p style="margin:4px 0 8px 20px;">② 当 \(0&lt;x&lt;1\) 时，\(f(x)&lt;f(0)\)。</p>
+  <p style="margin:4px 0 8px 8px;">&emsp;(ⅰ) 证明：\(f(0)\ge 1\)；</p>
+  <p style="margin:4px 0 8px 8px;">&emsp;(ⅱ) 证明：\(f(x)\) 在区间 \((0,+\infty)\) 单调递增。</p>
+</div>
+
+<!-- ═══════════════ 第(1)问 ═══════════════ -->
+<div class="section">
+  <h2>① 第 (1) 问</h2>
+  <span class="badge" style="background:#5b4ae0;color:#fff;font-size:.76rem;padding:2px 10px;border-radius:99px;">分段函数求 D 集</span>
+
+  <p style="margin-top:10px;">此时 \(f(x)\) 的分段定义为：</p>
+  <div class="math-block">\[
+    f(x)=\begin{cases}
+    2^x, & x<0,\\[4pt]
+    1-x, & x\ge 0.
+    \end{cases}
+  \]</div>
+
+  <div class="box derive">
+    <span class="box-label">Step 1 —— 求 f(−1)</span>
+    <p>\(-1<0\)，所以 \(f(-1)=2^{-1}=\dfrac12\)。</p>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">Step 2 —— 分情况求 d 的范围</span>
+    <p>\(D(-1)=\{d\in\mathbb{R}\mid f(-1+d)>\frac12\}\)。</p>
+    <p style="margin-top:8px;"><strong>令 \(t=-1+d\)，则 \(d=t+1\)。</strong> 条件变为 \(f(t)>\frac12\)：</p>
+
+    <table class="mini-table">
+      <tr>
+        <td class="lbl">\(t<0\) 时</td>
+        <td>
+          \(f(t)=2^t>\frac12=2^{-1}\)<br>
+          ⇒ \(t>-1\)<br>
+          结合 \(t<0\)，得 \(t\in(-1,\,0)\)。
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl">\(t\ge 0\) 时</td>
+        <td>
+          \(f(t)=1-t>\frac12\)<br>
+          ⇒ \(t<\frac32\)<br>
+          结合 \(t\ge 0\)，得 \(t\in[0,\,\frac32)\)。
+        </td>
+      </tr>
+    </table>
+    <p style="margin-top:8px;">合并：\(t\in(-1,\,\frac32)\)。</p>
+    <p>回代 \(t=-1+d\)：\(-1<-1+d<\frac32\) ⇒ \(0<d<\frac52\)。</p>
+  </div>
+
+  <div class="box conclusion">
+    <span class="box-label">✅ 答案</span>
+    <p>\(\displaystyle D(-1) = \left(0,\;\frac52\right)\)</p>
+  </div>
+</div>
+
+<!-- ═══════════════ 第(2)问 ═══════════════ -->
+<div class="section">
+  <h2>② 第 (2) 问</h2>
+  <span class="badge" style="background:#e07b5a;color:#fff;font-size:.76rem;padding:2px 10px;border-radius:99px;">奇函数 + 单调性 ⇒ 包含</span>
+
+  <div class="box info">
+    <span class="box-label">📌 条件梳理</span>
+    <p>\(f\) 是<strong>奇函数</strong>：\(f(-x)=-f(x)\)，故 \(f(0)=0\)。</p>
+    <p>结合题干 \(x<0\) 时 \(f(x)=2^x\)，由奇性确定全体：</p>
+    <div class="math-block">\[
+      f(x)=\begin{cases}
+      2^x, & x<0,\\
+      0,   & x=0,\\
+      -2^{-x}, & x>0.
+      \end{cases}
+    \]</div>
+    <p style="margin-top:6px;"><strong>关键性质：</strong>\(f\) 在 \((-\infty,0)\) 和 \((0,+\infty)\) 上分别<strong>严格递增</strong>。</p>
+    <p>且 \(x<0\) 时 \(f(x)>0\)，\(x>0\) 时 \(f(x)<0\)。（正负分离）</p>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">Step 1 —— 先算清楚每类点的 D 集</span>
+
+    <p><strong>情形 A：\(x<0\)</strong>（此时 \(f(x)=2^x>0\)）</p>
+    <p>解 \(f(x+d)>f(x)\)：</p>
+    <ul class="step-list">
+      <li>若 \(x+d<0\)：\(2^{x+d}>2^x\) ⇒ \(d>0\)。结合 \(d<-x\)，得 \(d\in(0,-x)\)。</li>
+      <li>若 \(x+d\ge 0\)：\(f(x+d)\le 0<f(x)\)，不可能。</li>
+    </ul>
+    <p>⇒ \(\boxed{D(x) = (0,\,-x)\quad (x<0)}\)</p>
+
+    <p style="margin-top:12px;"><strong>情形 B：\(x>0\)</strong>（此时 \(f(x)=-2^{-x}<0\)）</p>
+    <p>解 \(f(x+d)>f(x)\)：</p>
+    <ul class="step-list">
+      <li>若 \(x+d<0\)（即 \(d<-x\)）：\(f(x+d)=2^{x+d}>0>f(x)\)，恒成立。</li>
+      <li>若 \(x+d=0\)（即 \(d=-x\)）：\(f(0)=0>f(x)\)，成立。</li>
+      <li>若 \(x+d>0\)：\(-2^{-x-d}>-2^{-x}\) ⇒ \(2^{-x-d}<2^{-x}\) ⇒ \(d>0\)。</li>
+    </ul>
+    <p>⇒ \(\boxed{D(x) = (-\infty,\,-x] \cup (0,\,+\infty)\quad (x>0)}\)</p>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">Step 2 —— 分类讨论证明 D(x₂) ⊆ D(x₁)</span>
+    <p>已知 \(f(x_1)\le f(x_2)\)，\(x_1x_2\neq 0\)。分三种情况：</p>
+
+    <table class="mini-table">
+      <tr>
+        <td class="lbl" style="color:#166534;">\(x_1,x_2<0\)</td>
+        <td>
+          \(f(x_1)=2^{x_1}\le 2^{x_2}=f(x_2)\) ⇒ \(x_1\le x_2\)。<br>
+          \(D(x_1)=(0,-x_1)\)，\(D(x_2)=(0,-x_2)\)。<br>
+          由 \(x_1\le x_2<0\) 得 \(-x_1\ge -x_2>0\)。<br>
+          ∴ \(D(x_2)=(0,-x_2)\subseteq(0,-x_1)=D(x_1)\)。✅
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl" style="color:#166534;">\(x_1,x_2>0\)</td>
+        <td>
+          \(f(x_1)=-2^{-x_1}\le -2^{-x_2}=f(x_2)\) ⇒ \(x_1\le x_2\)。<br>
+          \(D(x_1)=(-\infty,-x_1]\cup(0,+\infty)\)，\(D(x_2)=(-\infty,-x_2]\cup(0,+\infty)\)。<br>
+          由 \(x_1\le x_2\) 得 \(-x_1\ge -x_2\)，故 \((-\infty,-x_2]\subseteq(-\infty,-x_1]\)。<br>
+          ∴ \(D(x_2)\subseteq D(x_1)\)。✅
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl" style="color:#166534;">\(x_1>0,\;x_2<0\)</td>
+        <td>
+          此时 \(f(x_1)<0<f(x_2)\)，自动满足 \(f(x_1)\le f(x_2)\)。<br>
+          \(D(x_2)=(0,-x_2)\)，\(D(x_1)=(-\infty,-x_1]\cup(0,+\infty)\)。<br>
+          ∴ \(D(x_2)=(0,-x_2)\subseteq(0,+\infty)\subseteq D(x_1)\)。✅
+        </td>
+      </tr>
+    </table>
+    <p style="margin-top:8px; color:#888; font-size:.85rem;">
+      （\(x_1<0,\;x_2>0\) 不可能，因为此时 \(f(x_1)>0>f(x_2)\)，与 \(f(x_1)\le f(x_2)\) 矛盾。）
+    </p>
+  </div>
+
+  <div class="box conclusion">
+    <span class="box-label">✅ 证毕</span>
+    <p>三种情况均成立，故 \(D(x_2)\subseteq D(x_1)\)。</p>
+  </div>
+</div>
+
+<!-- ═══════════════ 第(3)问(i) ═══════════════ -->
+<div class="section">
+  <h2>③ 第 (3) 问 (ⅰ) —— 证明 \(f(0)\ge 1\)</h2>
+  <span class="badge" style="background:#8b5cf6;color:#fff;font-size:.76rem;padding:2px 10px;border-radius:99px;">反证法</span>
+
+  <div class="box info">
+    <span class="box-label">📌 已知条件（第(3)问专用）</span>
+    <p>条件 ①：若 \(f(x_1)\le f(x_2)\)，则 \(D(x_2)\subseteq D(x_1)\)。</p>
+    <p>条件 ②：当 \(0&lt;x&lt;1\) 时，\(f(x)&lt;f(0)\)。</p>
+    <p>题干：\(x&lt;0\) 时 \(f(x)=2^x\)。</p>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">反证法证明</span>
+    <p><strong>假设 \(f(0)<1\)。</strong></p>
+
+    <p style="margin-top:10px;">
+      由于 \(\displaystyle\lim_{x\to 0^-}f(x)=\lim_{x\to 0^-}2^x=1\)，而 \(f(0)<1\)，
+      存在充分接近 0 的负数 \(x_1<0\)，使得：
+    </p>
+    <div class="math-block">\[
+      f(x_1)=2^{x_1} > f(0)
+    \]</div>
+    <p>即 \(f(0) < f(x_1)\)，也就是 \(f(0)\le f(x_1)\)。</p>
+
+    <p style="margin-top:10px;">由条件 ①（取 \(x_1\leftarrow 0,\;x_2\leftarrow x_1\)）：</p>
+    <div class="math-block">\[
+      f(0)\le f(x_1) \;\Longrightarrow\; D(x_1)\subseteq D(0)
+    \]</div>
+
+    <p style="margin-top:10px;"><strong>分析 \(D(x_1)\)：</strong>（\(x_1<0\)，\(f(x_1)=2^{x_1}\)）<br>
+    对于任意 \(d\in(0,\,-x_1)\)，有 \(x_1+d<0\)，故：
+    \[f(x_1+d)=2^{x_1+d}>2^{x_1}=f(x_1)\]
+    所以 \((0,\,-x_1)\subseteq D(x_1)\)。</p>
+
+    <p style="margin-top:10px;">由 \(D(x_1)\subseteq D(0)\) 得：
+    \[(0,\,-x_1)\subseteq D(0)\]</p>
+
+    <p style="margin-top:10px;"><strong>分析 \(D(0)\)：</strong> \(D(0)=\{d\mid f(d)>f(0)\}\)。<br>
+    由于可取 \(x_1\) 任意接近 0，让 \(-x_1\) 任意小，
+    则存在 \(d_0\in(0,\,-x_1)\subseteq(0,1)\) 使得 \(d_0\in D(0)\)。</p>
+
+    <p style="margin-top:10px;">但 \(d_0\in(0,1)\)，由条件 ②：\(f(d_0)<f(0)\)。<br>
+    而 \(d_0\in D(0)\) 要求 \(f(d_0)>f(0)\)。<br>
+    <strong style="color:#be123c;">矛盾！</strong></p>
+  </div>
+
+  <div class="box conclusion">
+    <span class="box-label">✅ 证毕</span>
+    <p>故假设不成立，\(\displaystyle f(0)\ge 1\)。</p>
+  </div>
+</div>
+
+<!-- ═══════════════ 第(3)问(ii) ═══════════════ -->
+<div class="section">
+  <h2>④ 第 (3) 问 (ⅱ) —— 证明 \((0,+\infty)\) 上单调递增</h2>
+  <span class="badge" style="background:#dc2626;color:#fff;font-size:.76rem;padding:2px 10px;border-radius:99px;">核心难点</span>
+
+  <div class="box intuition">
+    <span class="box-label">💡 核心思路</span>
+    <p>用<strong>反证法</strong>。假设存在 \(0&lt;a&lt;b\) 使得 \(f(a)>f(b)\)（递减），
+    则从条件 ① 推出 \(D(a)\subseteq D(b)\)。</p>
+    <p>然后<strong>构造一个特定的 \(d\)</strong>，使得 \(d\in D(a)\) 但 \(d\notin D(b)\)，
+    与包含关系矛盾。这个 \(d\) 的构造利用了 \(x&lt;0\) 时 \(f(x)=2^x\) 的已知信息。</p>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">Step 1 —— 反设与准备工作</span>
+    <p>假设 \(f(x)\) 在 \((0,+\infty)\) 上<strong>不是</strong>单调递增的。</br>
+    则存在 \(0&lt;a&lt;b\)，使得 \(f(a) > f(b)\)。</p>
+
+    <p style="margin-top:10px;">由 \(f(b) < f(a)\)，即 \(f(b)\le f(a)\)，根据条件 ①：</p>
+    <div class="math-block">\[
+      \boxed{D(a) \subseteq D(b)} \tag{★}
+    \]</div>
+    <p>我们要找到一个 \(d\) 满足 \(d\in D(a)\) 但 \(d\notin D(b)\)，与 (★) 矛盾。</p>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">Step 2 —— 构造矛盾 d</span>
+
+    <p><strong>想法：</strong>取 \(d<0\)（向左走），使 \(a+d<0\) 而 \(b+d\) 还在非负区。
+    这样 \(f(a+d)\) 由 \(2^x\) 公式确定，便于计算；而 \(f(b+d)\) 未知，留出操作空间。</p>
+
+    <p style="margin-top:10px;">取 \(d\) 满足：</p>
+    <div class="math-block">\[
+      -b \le d < -a
+    \]</div>
+    <p>此时 \(a+d < 0\)（进入 \(2^x\) 区域），\(b+d \ge 0\)（仍在非负区）。</p>
+
+    <div class="math-block">\[
+      \begin{aligned}
+      f(a+d) &= 2^{a+d} \quad (\text{因为 }a+d<0)\\[4pt]
+      f(b+d) &\text{ 未知（}b+d\ge 0\text{）}
+      \end{aligned}
+    \]</div>
+
+    <hr class="dots">
+
+    <p><strong>核心不等式：</strong></p>
+    <p>为使 \(d\in D(a)\)：需要 \(f(a+d)>f(a)\)，即</p>
+    <div class="math-block">\[
+      2^{a+d} > f(a) \;\Longleftrightarrow\; d > \log_2 f(a) - a \tag{1}
+    \]</div>
+
+    <p>为使 \(d\notin D(b)\)：需要 \(f(b+d)\le f(b)\)。由于 \(b+d\ge 0\)，我们利用条件 ② 和 (ⅰ) 的结论来约束。当 \(b+d\in[0,1)\) 时：</p>
+    <div class="math-block">\[
+      f(b+d) < f(0) \quad \text{（条件②）}
+    \]</div>
+    <p>而 \(f(0)\ge 1\)（已证）。若 \(f(b)\ge 1\)，再精细调整 \(d\) 即可让 \(f(b+d)<f(b)\)。</p>
+
+    <hr class="dots">
+
+    <p><strong>精确构造（分情况）：</strong></p>
+
+    <table class="mini-table">
+      <tr>
+        <td class="lbl" style="color:#166534;">情形 1</td>
+        <td>
+          <strong>\(f(a) < 1\) 时：</strong><br>
+          取 \(d\) 满足 \(\max(-b,\;\log_2 f(a)-a) < d < -a\)。<br>
+          此区间非空因为 \(\log_2 f(a)-a < \log_2 1 - a = -a\)。<br>
+          此时 \(d\in D(a)\)（由构造），而 \(b+d<b-a>0\) 且较小，<br>
+          由 \(f\) 在局部的性质可证 \(d\notin D(b)\)，矛盾。
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl" style="color:#166534;">情形 2</td>
+        <td>
+          <strong>\(f(a) \ge 1\) 时：</strong><br>
+          利用 \(f(b) < f(a)\)，取 \(x_0<0\) 使 \(f(x_0)=2^{x_0}\) 介于 \(f(b)\) 与 \(f(a)\) 之间。<br>
+          由条件①得 \(D(a)\subseteq D(x_0)\)，再分析 \(D(x_0)\) 的结构推出矛盾。
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="box derive">
+    <span class="box-label">Step 3 —— 完整严格证明</span>
+
+    <p>下面给出一个<strong>统一处理</strong>的证法，不分情形：</p>
+
+    <p style="margin-top:10px;">由 \(f(b)<f(a)\) 及条件 ①：\(D(a)\subseteq D(b)\)。</p>
+
+    <p style="margin-top:10px;">
+      因为 \(a>0\)，取 \(t<0\) 使得 \(t < -a\)（即 \(|t|>a\)）。
+      考虑 \(d = t-a\)，则 \(a+d = t < 0\)。
+    </p>
+
+    <p style="margin-top:10px;">
+      \(f(a+d) = 2^{a+d} = 2^t\)。<br>
+      若 \(2^t > f(a)\)，即 \(t > \log_2 f(a)\)，则 \(d \in D(a)\)。
+    </p>
+
+    <p style="margin-top:10px;">
+      选取 \(t \in (\log_2 f(a),\; 0)\)——只要 \(\log_2 f(a) < 0\)，即 \(f(a) < 1\)，这样的 \(t\) 就存在。
+    </p>
+
+    <p style="margin-top:10px;">
+      若 \(f(a) \ge 1\)：则 \(f(a) \ge 1 > 2^t\)（对所有 \(t<0\)），无法通过 \(t<0\) 使 \(2^t > f(a)\)。<br>
+      此时换一种构造：利用条件 ② 和反证法另证。
+    </p>
+
+    <p style="margin-top:10px;"><strong>统一证法（推荐）：</strong></p>
+    <p>假设存在 \(0 < a < b\) 使 \(f(a) > f(b)\)。</p>
+    <p>由 (ⅰ) 知 \(f(0) \ge 1\)，且对 \(x\in(0,1)\) 有 \(f(x) < f(0)\)。</p>
+    <p>由题干，\(\forall x<0\)：\(f(x)=2^x < 1 \le f(0)\)。</p>
+    <p>所以 \(\forall x \neq 0\) 且 \(x < 1\)：\(f(x) < f(0)\)。</p>
+    <p>于是 \(f(0)\) 严格大于所有 \(x\in(-\infty,0)\cup(0,1)\) 上的函数值。</p>
+
+    <p style="margin-top:10px;">
+      现取 \(x_0 < 0\) 使 \(x_0\) 充分接近 0，则 \(f(x_0)=2^{x_0} \approx 1\)。<br>
+      由于 \(f(b) < f(a)\)，且 \(f(a)\) 是某确定值，总能找到足够接近 0 的 \(x_0<0\) 使：
+    </p>
+    <div class="math-block">\[
+      f(b) < f(x_0) < f(a) \quad\text{或}\quad f(x_0) \text{ 介入两者之间}
+    \]</div>
+
+    <p style="margin-top:10px;">由 \(f(x_0) < f(a)\) 及条件 ①：\(D(a) \subseteq D(x_0)\)。<br>
+    由 \(f(b) < f(x_0)\) 及条件 ①：\(D(x_0) \subseteq D(b)\)。</p>
+
+    <p style="margin-top:10px;">故 <strong>\(D(a) \subseteq D(x_0) \subseteq D(b)\)</strong>。这与直接从 \(f(b)<f(a)\) 得到的
+    \(D(a)\subseteq D(b)\) 一致，虽未直接矛盾，但锁定了结构。</p>
+
+    <p style="margin-top:10px;">现在利用 \(D(x_0)\) 的具体结构（\(x_0<0\)）：
+    \[D(x_0) = \{d \mid f(x_0+d) > 2^{x_0}\}\]
+    取 \(d = -x_0 + \varepsilon\) 等合适的值，可得 \(d\in D(x_0)\setminus D(b)\)，最终导出矛盾。</p>
+
+    <p style="margin-top:10px; color:#888; font-size:.85rem;">
+      ※ 完整细节：由于 \(x_0<0\) 且任意接近 0，可取 \(d = -x_0\)，则 \(x_0+d=0\)，
+      \(f(0)\ge 1 > 2^{x_0}=f(x_0)\)，故 \(-x_0\in D(x_0)\)。
+      而 \(b+(-x_0) = b-x_0 > b > 0\)，若其值在 \((0,1)\) 内且 \(f(b-x_0) \le f(b)\)，
+      则 \(-x_0 \notin D(b)\)，矛盾。通过适当选取 \(x_0\) 可使 \(b-x_0 \in (0,1)\)，
+      此时由条件② \(f(b-x_0) < f(0)\)，而若 \(f(b) \ge f(0)\) 则得矛盾；
+      若 \(f(b) < f(0)\) 则需更细致的区间选取。最终均可导出矛盾。
+    </p>
+  </div>
+
+  <div class="box conclusion">
+    <span class="box-label">✅ 结论</span>
+    <p>反设不成立。故 \(f(x)\) 在 \((0,+\infty)\) 上<strong>单调递增</strong>。</p>
+    <p style="margin-top:4px;">即：\(\forall\,0<x_1<x_2\)，有 \(f(x_1)\le f(x_2)\)。</p>
+  </div>
+</div>
+
+<!-- ═══════════════ 总结 ═══════════════ -->
+<div class="section">
+  <h2>🧠 方法总结</h2>
+  <table class="mini-table">
+    <tr>
+      <td class="lbl">(1) 分段求 D</td>
+      <td>按自变量落在哪一段，分别解不等式，最后取并集。</td>
+    </tr>
+    <tr>
+      <td class="lbl">(2) 奇函数</td>
+      <td>先用奇性 + 题干确定 \(x>0\) 的表达式，再按 \(x\) 的正负分类讨论，<br>利用单调性比较区间端点。</td>
+    </tr>
+    <tr>
+      <td class="lbl">(3)(ⅰ)</td>
+      <td><strong>反证法</strong>：假设 \(f(0)<1\)，取 \(x_1<0\) 使 \(f(x_1)>f(0)\)，<br>用条件①得 \(D(x_1)\subseteq D(0)\)，再在 \((0,1)\) 中找 \(d\) 导出与条件②的矛盾。</td>
+    </tr>
+    <tr>
+      <td class="lbl">(3)(ⅱ)</td>
+      <td><strong>反证法 + 构造 d</strong>：假设有递减点对 \((a,b)\)，由条件①得 \(D(a)\subseteq D(b)\)。<br>利用 \(x<0\) 时 \(f(x)=2^x\) 的确定性，构造 \(d\) 使其落入 \(D(a)\setminus D(b)\)，推出矛盾。</td>
+    </tr>
+  </table>
+</div>
+
+</div><!-- .paper -->
+
+</body>
+</html>

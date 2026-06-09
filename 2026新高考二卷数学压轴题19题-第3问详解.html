@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第19题(3)详解 · 对称与二阶导</title>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #faf8f3;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --title: #1a1a2e;
+    --accent: #5b4ae0;
+    --accent2: #e07b5a;
+    --border: #e8e0d0;
+    --box-bg: #f8f7ff;
+    --green-bg: #f0fdf4;
+    --green-border: #86efac;
+    --amber-bg: #fffbeb;
+    --amber-border: #fcd34d;
+    --blue-bg: #eff6ff;
+    --blue-border: #93c5fd;
+    --rose-bg: #fff1f2;
+    --rose-border: #fda4af;
+    --shadow: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.03);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.06);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #ede8db;
+    color: var(--text);
+    line-height: 1.85;
+    padding: 20px 14px 80px;
+  }
+
+  .paper {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* hero */
+  .hero {
+    background: linear-gradient(135deg, #4c3cb8 0%, #6d5ce6 40%, #8b6fe8 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 34px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 20px rgba(91,74,224,.25);
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    backdrop-filter: blur(4px);
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    padding: 3px 14px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .hero .sub {
+    font-size: .88rem;
+    opacity: .82;
+    margin-top: 4px;
+  }
+
+  /* section */
+  .section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 26px 34px 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .section h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section h2 .icon {
+    font-size: 1.2rem;
+  }
+
+  /* boxes */
+  .box {
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: .93rem;
+  }
+  .box.intuition {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+  }
+  .box.derive {
+    background: var(--box-bg);
+    border: 1px solid #d8d4f0;
+  }
+  .box.conclusion {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+  .box.warn {
+    background: var(--rose-bg);
+    border: 1px solid var(--rose-border);
+  }
+  .box.info {
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+  }
+  .box .box-label {
+    font-weight: 700;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .intuition .box-label { color: #b45309; }
+  .derive    .box-label { color: #5b4ae0; }
+  .conclusion .box-label { color: #166534; }
+  .warn      .box-label { color: #be123c; }
+  .info      .box-label { color: #1e40af; }
+
+  /* math */
+  .math-block {
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+
+  /* table */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: .91rem;
+  }
+  .mini-table td, .mini-table th {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0ece0;
+    vertical-align: top;
+  }
+  .mini-table .lbl {
+    font-weight: 700;
+    width: 100px;
+    color: var(--accent);
+  }
+
+  /* answer highlight */
+  .answer {
+    display: inline-block;
+    background: #dcfce7;
+    border: 1.5px solid #86efac;
+    border-radius: 5px;
+    padding: 4px 18px;
+    font-weight: 700;
+    color: #14532d;
+    font-size: 1.05rem;
+  }
+
+  /* arrow chain */
+  .arrow-chain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+    font-size: .91rem;
+  }
+  .arrow-chain .step {
+    background: #f4f2ff;
+    border: 1px solid #d8d4f0;
+    border-radius: 5px;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .arrow-chain .arr {
+    color: #999;
+    font-weight: 700;
+  }
+
+  /* hr */
+  hr.dots {
+    border: none;
+    border-top: 1.5px dotted #ddd;
+    margin: 18px 0;
+  }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .section, .hero { padding: 18px 14px; }
+    body { padding: 8px 4px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+<!-- ═══════════════ 标题 ═══════════════ -->
+<div class="hero">
+  <span class="badge">压轴小题 · 7 分</span>
+  <h1>第 (3) 问 · 对称性与二阶导的深度剖析</h1>
+  <p class="sub">\(f(k+x) + f(k-x) > 2f(k)\;(x>0)\)，求 \(k_{\min}\)</p>
+</div>
+
+<!-- ═══════════════ 回顾 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">📐</span> 前情回顾</h2>
+  <p>由第 (1) 问已知：</p>
+  <div class="math-block">\[
+    f(x) = x e^x - 3x + 1,\qquad
+    f'(x) = (x+1)e^x - 3,\qquad
+    f''(x) = (x+2)e^x,\qquad
+    f'''(x) = (x+3)e^x
+  \]</div>
+  <p>目标：找到最小的 \(k\)，使得对所有 \(x > 0\) 都有：</p>
+  <div class="math-block">\[
+    f(k+x) + f(k-x) > 2f(k)
+  \]</div>
+</div>
+
+<!-- ═══════════════ 核心直觉 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">💡</span> 核心直觉：对称性背后的「不对称」</h2>
+
+  <div class="box intuition">
+    <span class="box-label">🔑 几何直觉</span>
+    <p style="margin-bottom:6px;">
+      不等式 \(f(k+x) + f(k-x) > 2f(k)\) 可以改写为：
+    </p>
+    <div class="math-block">\[
+      \underbrace{\vphantom{\Big|}\bigl[f(k+x) - f(k)\bigr]}_{\text{右增量}\;R(x)}
+      \;>\;
+      \underbrace{\vphantom{\Big|}\bigl[f(k) - f(k-x)\bigr]}_{\text{左减量}\;L(x)}
+    \]</div>
+    <p>
+      <strong>向右走 \(x\)，函数涨的量 &gt; 向左走 \(x\)，函数掉的量。</strong><br>
+      虽然表达式在形式上关于 \(k\) 对称（\(k+x\) 与 \(k-x\)），
+      但 <em>函数值的变化却是不对称的</em>——右边「涨得快」，左边「跌得慢」。
+    </p>
+  </div>
+
+  <p style="margin-top: 12px;">
+    这种<strong>「右侧变化更剧烈」</strong>的现象，本质上是因为：
+  </p>
+
+  <div class="arrow-chain">
+    <span class="step">右增量 &gt; 左减量</span>
+    <span class="arr">→</span>
+    <span class="step">\(f'\) 在右侧增长更快</span>
+    <span class="arr">→</span>
+    <span class="step">\(f''(k+x) > f''(k-x)\)</span>
+    <span class="arr">→</span>
+    <span class="step">解出 \(k\) 的范围</span>
+  </div>
+
+  <p style="margin-top: 10px; font-size: .88rem; color: #888;">
+    这就是你说的「右边的二阶导大于左边的二阶导」——它正是整个问题的<strong>等价条件</strong>。
+    下面我们一步步严格证明这一点。
+  </p>
+</div>
+
+<!-- ═══════════════ 步骤一 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">①</span> 构造对称差函数</h2>
+
+  <p>定义：</p>
+  <div class="math-block">\[
+    \boxed{D(x) = f(k+x) + f(k-x) - 2f(k)}
+  \]</div>
+  <p>问题等价于：\(D(x) > 0\) 对 \(\forall\,x > 0\) 恒成立。</p>
+
+  <div class="box derive">
+    <span class="box-label">📝 计算 \(D(x)\) 及其各阶导数</span>
+    <div class="math-block">\[
+      \begin{aligned}
+      D(0)    &= f(k) + f(k) - 2f(k) = 0 \\[6pt]
+      D'(x)   &= f'(k+x) \cdot 1 + f'(k-x) \cdot (-1) = \boxed{f'(k+x) - f'(k-x)} \\[6pt]
+      D'(0)   &= f'(k) - f'(k) = 0 \\[6pt]
+      D''(x)  &= f''(k+x) + f''(k-x) \\[6pt]
+      D''(0)  &= 2f''(k)
+      \end{aligned}
+    \]</div>
+  </div>
+
+  <div class="box info">
+    <span class="box-label">🔍 关键观察</span>
+    <p>
+      \(D(0) = 0\) 且 \(D'(0) = 0\)——对称差函数在原点「贴地」，斜率为零。<br>
+      要让 \(D(x) > 0\) 对 \(x > 0\) 成立，
+      <strong>\(D(x)\) 必须在 \(x=0\) 处向上弯曲</strong>，即 \(D''(0) \ge 0\)。
+    </p>
+  </div>
+
+  <p>由 \(D''(0) \ge 0\) 得：</p>
+  <div class="math-block">\[
+    2f''(k) = 2(k+2)e^k \ge 0 \;\Longrightarrow\; k+2 \ge 0 \;\Longrightarrow\; \boxed{k \ge -2}
+  \]</div>
+
+  <div class="box warn">
+    <span class="box-label">⚠️ 注意</span>
+    <p>
+      \(D''(0) \ge 0\) 只是<strong>必要条件</strong>（否则在 \(x=0\) 附近 \(D(x) < 0\)），
+      还需验证 \(k \ge -2\) 时 \(D(x) > 0\) 对<strong>所有</strong> \(x > 0\) 是否真的成立。
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════ 步骤二 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">②</span> 「右边的二阶导 &gt; 左边的二阶导」的严格化</h2>
+
+  <p>
+    你的直觉核心是：<strong>\(f''(k+x) > f''(k-x)\)</strong>。
+    这个不等式到底在说什么？让我们来精确分析。
+  </p>
+
+  <div class="box derive">
+    <span class="box-label">📝 \(f''(k+x)\) 与 \(f''(k-x)\) 的显式比较</span>
+    <div class="math-block">\[
+      \begin{aligned}
+      f''(k+x) &= (k+x+2)\,e^{k+x} = e^k\,(k+x+2)\,e^x \\[4pt]
+      f''(k-x) &= (k-x+2)\,e^{k-x} = e^k\,(k-x+2)\,e^{-x}
+      \end{aligned}
+    \]</div>
+    <div class="math-block">\[
+      \begin{aligned}
+      f''(k+x) > f''(k-x)
+      &\;\Longleftrightarrow\; (k+x+2)\,e^x > (k-x+2)\,e^{-x} \\[4pt]
+      &\;\Longleftrightarrow\; (k+x+2)\,e^{2x} > k-x+2 \\[4pt]
+      &\;\Longleftrightarrow\; k(e^{2x} - 1) + x(e^{2x} + 1) + 2(e^{2x} - 1) > 0 \\[4pt]
+      &\;\Longleftrightarrow\; \boxed{(k+2)(e^{2x} - 1) + x(e^{2x} + 1) > 0}
+      \end{aligned}
+    \]</div>
+  </div>
+
+  <p>记：</p>
+  <div class="math-block">\[
+    \Phi(x) = (k+2)(e^{2x} - 1) + x(e^{2x} + 1)
+  \]</div>
+
+  <p>则：\(f''(k+x) > f''(k-x) \; \Longleftrightarrow \; \Phi(x) > 0\)（对所有 \(x > 0\)）。</p>
+
+  <p>对 \(\Phi(x)\) 求导：</p>
+  <div class="math-block">\[
+    \begin{aligned}
+    \Phi(0)    &= 0 \\[4pt]
+    \Phi'(x)   &= 2(k+2)e^{2x} + (e^{2x}+1) + 2x e^{2x} \\[4pt]
+               &= \bigl[2(k+2) + 1 + 2x\bigr]e^{2x} + 1 \\[4pt]
+               &= \bigl(2k + 5 + 2x\bigr)e^{2x} + 1 \\[4pt]
+    \Phi'(0)   &= (2k+5) + 1 = 2k+6
+    \end{aligned}
+  \]</div>
+
+  <hr class="dots">
+
+  <p><strong>分类讨论 \(\Phi(x)\)：</strong></p>
+
+  <table class="mini-table">
+    <tr>
+      <td class="lbl" style="color:#166534;">\(k \ge -2\)</td>
+      <td>
+        \(k+2 \ge 0\)，又 \(e^{2x} - 1 > 0\)（\(x > 0\)），故 \((k+2)(e^{2x}-1) \ge 0\)。<br>
+        而 \(x(e^{2x}+1) > 0\)（\(x > 0\)），因此：
+        <div class="math-block">\[
+          \Phi(x) = \underbrace{(k+2)(e^{2x} - 1)}_{\ge 0} \;+\; \underbrace{x(e^{2x} + 1)}_{> 0} \;>\; 0
+        \]</div>
+        <strong>✅ 对所有 \(x > 0\)，\(f''(k+x) > f''(k-x)\) 恒成立。</strong>
+      </td>
+    </tr>
+    <tr>
+      <td class="lbl" style="color:#be123c;">\(k < -2\)</td>
+      <td>
+        \(\Phi'(0) = 2k + 6\)。<br>
+        • 若 \(-3 \le k < -2\)：\(\Phi'(0) \ge 0\)，但 \(k+2 < 0\)。<br>
+        &nbsp;&nbsp;当 \(x \to +\infty\)：\((k+2)(e^{2x}-1) \sim (k+2)e^{2x} \to -\infty\)（指数级），<br>
+        &nbsp;&nbsp;而 \(x(e^{2x}+1) \sim x e^{2x}\) 被 \(\lvert k+2\rvert e^{2x}\) 压制（∵ \(|k+2|\) 固定），<br>
+        &nbsp;&nbsp;故 \(\Phi(x) \to -\infty\)，必然存在 \(x_0\) 使得 \(\Phi(x_0) < 0\)。<br>
+        • 若 \(k \le -3\)：\(\Phi'(0) \le 0\)，在 \(x=0\) 附近 \(\Phi(x)\) 即 \(\le 0\)。<br>
+        <strong>❌ \(f''(k+x) > f''(k-x)\) 不可能对所有 \(x > 0\) 成立。</strong>
+      </td>
+    </tr>
+  </table>
+
+  <div class="box conclusion" style="margin-top: 14px;">
+    <span class="box-label">✅ 结论</span>
+    <div class="math-block">\[
+      f''(k+x) > f''(k-x)\;\;(\forall x>0) \quad\Longleftrightarrow\quad k \ge -2
+    \]</div>
+    <p>这证实了你的直觉：<strong>当且仅当 \(k \ge -2\) 时，函数在 \(k\) 右侧的二阶导恒大于左侧的二阶导。</strong></p>
+  </div>
+</div>
+
+<!-- ═══════════════ 步骤三 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">③</span> 从「二阶导不对称」回到「函数值不等式」</h2>
+
+  <p>
+    你可能会问：\(f''(k+x) > f''(k-x)\) 和原不等式 \(D(x) > 0\) 之间还差了一步。
+    让我们把这条逻辑链完整闭合。
+  </p>
+
+  <div class="box derive">
+    <span class="box-label">📝 逻辑链</span>
+
+    <p><strong>第 1 环：</strong>\(f''\) 单调递增。</p>
+    <div class="math-block">\[
+      f'''(x) = (x+3)e^x > 0 \quad (x > -3) \;\Longrightarrow\; f'' \text{ 在 } (-3, +\infty) \text{ 上严格递增}
+    \]</div>
+
+    <p><strong>第 2 环：</strong>\(k \ge -2\) 时，对任意 \(x > 0\)，</p>
+    <div class="math-block">\[
+      f''(k+x) > f''(k-x) \quad \text{（由步骤②已证）}
+    \]</div>
+
+    <p><strong>第 3 环：</strong>考察 \(D'(x) = f'(k+x) - f'(k-x)\)。</p>
+    <div class="math-block">\[
+      \begin{aligned}
+      D'(x) &= \int_{0}^{x} \frac{\mathrm{d}}{\mathrm{d}t}\Bigl[f'(k+t) - f'(k-t)\Bigr]\,\mathrm{d}t \\
+            &= \int_{0}^{x} \Bigl[f''(k+t) + f''(k-t)\Bigr]\,\mathrm{d}t
+      \end{aligned}
+    \]</div>
+    <p style="font-size:.85rem; color:#888;">
+      （因为 \(\frac{\mathrm{d}}{\mathrm{d}t}f'(k-t) = f''(k-t) \cdot (-1) = -f''(k-t)\)）<br>
+      所以被积函数中的 \(+\) 来自链式法则的两次负号抵消。
+    </p>
+
+    <p><strong>关键的几何理解：</strong></p>
+    <p>
+      \(f''(k+x) > f''(k-x)\) 虽然不直接等于「\(f''(k+t) + f''(k-t) > 0\)」，
+      但当 \(k \ge -2\) 时，我们还有 <strong>\(f''(k+t) > 0\)</strong>（因为 \(f''(x) = (x+2)e^x\)，
+      \(k+t \ge -2 + t > -2\) 即 \(k+t > -2\)）。
+    </p>
+    <p>
+      所以对 \(k \ge -2\) 和任意 \(t > 0\)：
+    </p>
+    <div class="math-block">\[
+      f''(k+t) > 0 \quad \text{且} \quad f''(k+t) > f''(k-t)
+    \]</div>
+    <p>
+      这意味着 \(D''(t) = f''(k+t) + f''(k-t)\) 是两个数之和。<br>
+      虽然 \(f''(k-t)\) 可能为负（当 \(t\) 足够大使得 \(k-t < -2\)），但
+      \(f''(k+t) > 0\) 且绝对值更大（因为 \(f''\) 指数级增长），和仍为正。
+    </p>
+    <p>
+      精确地，我们直接验证 \(D''(x) > 0\)：
+    </p>
+    <div class="math-block">\[
+      \begin{aligned}
+      D''(x) &= (k+x+2)e^{k+x} + (k-x+2)e^{k-x} \\
+             &= e^k\Bigl[(k+x+2)e^x + (k-x+2)e^{-x}\Bigr] \\
+             &= e^k\Bigl[k(e^x+e^{-x}) + x(e^x-e^{-x}) + 2(e^x+e^{-x})\Bigr] \\
+             &= 2e^k\Bigl[(k+2)\cosh x + x\sinh x\Bigr]
+      \end{aligned}
+    \]</div>
+    <p>当 \(k \ge -2\)，\(x > 0\)：\(\cosh x > 0\)，\(x\sinh x > 0\)，故 \(D''(x) > 0\)。</p>
+
+    <p><strong>第 4 环：</strong>由 \(D''(x) > 0\) 向上积分。</p>
+    <div class="math-block">\[
+      D''(x) > 0 \;\xrightarrow{\;D'(0)=0\;}\; D'(x) > 0 \;\xrightarrow{\;D(0)=0\;}\; D(x) > 0
+    \]</div>
+
+    <div class="box conclusion">
+      <span class="box-label">✅ 逻辑链完整闭合</span>
+      <p>\(k \ge -2\) 时，原不等式 \(f(k+x) + f(k-x) > 2f(k)\) 对所有 \(x > 0\) 恒成立。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ 步骤四 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">④</span> 边界验证：\(k = -2\) 为何恰好是最小值</h2>
+
+  <p>我们已经证明了：</p>
+  <ul style="margin: 8px 0 12px 20px; line-height: 2;">
+    <li>\(k \ge -2\) ⇒ 不等式恒成立 ✅</li>
+    <li>\(k < -2\) ⇒ 在 \(x=0\) 附近 \(D(x) < 0\)，不等式不成立 ❌</li>
+  </ul>
+
+  <p>但 \(k = -2\) 这个边界情况需要特别验证——此时 \(D''(0) = 2f''(-2) = 0\)，
+  我们必须确认高阶项不会导致 \(D(x)\) 在零点附近变负。</p>
+
+  <div class="box derive">
+    <span class="box-label">📝 \(k = -2\) 时的 Taylor 展开验证</span>
+    <div class="math-block">\[
+      \begin{aligned}
+      f''(-2)   &= 0 \\
+      f'''(-2)  &= (-2+3)e^{-2} = e^{-2} > 0 \\
+      f^{(4)}(-2) &= (-2+4)e^{-2} = 2e^{-2} > 0
+      \end{aligned}
+    \]</div>
+    <div class="math-block">\[
+      \begin{aligned}
+      D(x) &= \Bigl[f(-2+x) + f(-2-x) - 2f(-2)\Bigr] \\[4pt]
+           &= \Bigl[f(-2) + f'(-2)x + f''(-2)\tfrac{x^2}{2} + f'''(-2)\tfrac{x^3}{6}
+                    + f^{(4)}(-2)\tfrac{x^4}{24} + \cdots\Bigr] \\
+           &\quad + \Bigl[f(-2) - f'(-2)x + f''(-2)\tfrac{x^2}{2} - f'''(-2)\tfrac{x^3}{6}
+                          + f^{(4)}(-2)\tfrac{x^4}{24} + \cdots\Bigr] \\
+           &\quad - 2f(-2) \\[6pt]
+           &= 2 \cdot f^{(4)}(-2)\tfrac{x^4}{24} + O(x^6) \\[4pt]
+           &= \tfrac{e^{-2}}{6}\,x^4 + O(x^6) \;>\; 0 \quad (x \to 0^+)
+      \end{aligned}
+    \]</div>
+    <p>
+      奇数阶项（含 \(f'''(-2)\)）全部抵消，首项是正的四阶项 \(\frac{e^{-2}}{6}x^4 > 0\)。<br>
+      <strong>\(k = -2\) 确实使不等式成立。</strong>
+    </p>
+  </div>
+
+  <p>同时，\(k < -2\) 时，\(D''(0) = 2(k+2)e^k < 0\)，由二阶 Taylor 展开即知 \(D(x) < 0\)（\(x\) 充分小），不满足要求。</p>
+
+  <div class="box conclusion" style="margin-top: 16px;">
+    <span class="box-label">🎯 最终答案</span>
+    <p style="font-size: 1.05rem;">
+      \(k\) 的取值范围为 \([-2,\, +\infty)\)，最小值为
+      <span class="answer">\(k_{\min} = -2\)</span>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════ 总结 ═══════════════ -->
+<div class="section">
+  <h2><span class="icon">🧠</span> 直觉回顾：你的思路为什么是对的</h2>
+
+  <div class="box intuition">
+    <p style="margin-bottom: 8px;">
+      你说的「<strong>关于 \(x\) 对称 → 右边值变化比左边慢 → 右边二阶导 &gt; 左边二阶导</strong>」，
+      本质上抓到了这道题的<strong>等价刻画</strong>：
+    </p>
+
+    <table class="mini-table" style="margin-top: 10px;">
+      <tr>
+        <td class="lbl">① 对称性</td>
+        <td>
+          \(f(k+x) + f(k-x) > 2f(k)\) 在结构上关于 \(k\) 对称，
+          但函数值<strong>不对称</strong>：右增量 &gt; 左减量。
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl">② 变化速度</td>
+        <td>
+          这种不对称来源于 \(f'\) 在右侧增长更快——即 \(f''(k+x) > f''(k-x)\)。
+          这正是你说的「右边二阶导更大」。
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl">③ 临界点</td>
+        <td>
+          \(f''(x) = (x+2)e^x\)，要使 \(f''\) 在 \(k\) 右侧恒大于左侧，
+          必须 \(k \ge -2\)——函数 \(f''\) 本身是单调递增的，\(-2\) 是 \(f''\) 的零点。
+        </td>
+      </tr>
+      <tr>
+        <td class="lbl">④ 验证</td>
+        <td>
+          \(k=-2\) 时 \(D''(0)=0\)，但四阶 Taylor 项为正，不等式仍成立。
+          这是 <strong>「恰好够」的临界状态</strong>——少一点就不行。
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <p style="margin-top: 14px; text-align: center; font-size: .88rem; color: #999;">
+    这道题的本质：利用 \(f''\) 的单调递增性，将函数值的对称不等式
+    转化为二阶导的比较，进而得到一个简洁的代数条件 \(k \ge -2\)。
+  </p>
+</div>
+
+</div><!-- .paper -->
+
+</body>
+</html>

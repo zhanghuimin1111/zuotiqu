@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年新高考二卷 · 数学压轴题 第19题</title>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fdf6e3;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --title: #1a1a2e;
+    --accent: #3b5998;
+    --accent2: #8b5cf6;
+    --border: #e8e0d0;
+    --tag-bg: #eef2ff;
+    --tag-text: #3b5998;
+    --box-bg: #f8fafc;
+    --code-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.06);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: #f0ebe0;
+    color: var(--text);
+    line-height: 1.8;
+    padding: 24px 16px 80px;
+  }
+
+  .paper {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* ── 顶部标题卡 ── */
+  .hero {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px 36px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--accent2);
+  }
+  .hero .badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--title);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .hero .sub {
+    font-size: .92rem;
+    color: #888;
+  }
+
+  /* ── 节 ── */
+  .section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 36px 26px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .section h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    font-size: .85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── 小问标签 ── */
+  .part-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: .82rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+  }
+
+  /* ── 公式区 ── */
+  .math-block {
+    margin: 14px 0;
+    overflow-x: auto;
+  }
+
+  /* ── 提示框 ── */
+  .callout {
+    background: #fefaf0;
+    border: 1px solid #f0e4c8;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: .93rem;
+    color: #8b6914;
+  }
+  .callout.info {
+    background: #f0f4ff;
+    border-color: #d0daf8;
+    color: #345;
+  }
+
+  /* ── 最终答案 ── */
+  .answer-box {
+    display: inline-block;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: var(--radius-sm);
+    padding: 4px 16px;
+    font-weight: 700;
+    color: #166534;
+    margin: 4px 0;
+  }
+
+  /* ── 汇总表 ── */
+  .summary {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 36px 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .summary h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: 14px;
+  }
+  .summary table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .93rem;
+  }
+  .summary th {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .summary th:first-child { border-radius: 6px 0 0 0; }
+  .summary th:last-child  { border-radius: 0 6px 0 0; }
+  .summary td {
+    padding: 10px 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .summary tr:last-child td:first-child { border-radius: 0 0 0 6px; }
+  .summary tr:last-child td:last-child  { border-radius: 0 0 6px 0; }
+  .summary tr:nth-child(even) td { background: #fafbfc; }
+
+  /* ── 分隔 ── */
+  hr.fancy {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ccc, transparent);
+    margin: 20px 0;
+  }
+
+  /* ── 响应式 ── */
+  @media (max-width: 600px) {
+    .section, .hero, .summary { padding: 20px 18px; }
+    body { padding: 12px 6px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+
+<!-- ═══════════════ 标题 ═══════════════ -->
+<div class="hero">
+  <span class="badge">2026 · 新高考Ⅱ卷</span>
+  <h1>数学压轴题 &nbsp;·&nbsp; 第 19 题（17 分）</h1>
+  <p class="sub">导数综合：切线 · 恒成立 · 对称不等式</p>
+</div>
+
+<!-- ═══════════════ 题目 ═══════════════ -->
+<div class="section">
+  <h2><span class="num">题</span> 题目</h2>
+  <p style="margin-bottom:10px;">
+    已知函数 \(\displaystyle f(x) = x\,e^x + ax + b\) 在 \((0,\,f(0))\) 处的切线方程为 \(y = -2x + 1\).
+  </p>
+  <p style="margin:4px 0;">(1) 求 \(a,\;b\).</p>
+  <p style="margin:4px 0;">(2) 若 \(x > 0\)，\(f(x+m) - f(x) > m\)，求 \(m\) 的取值范围.</p>
+  <p style="margin:4px 0;">(3) 若 \(x > 0\)，\(f(k+x) + f(k-x) > 2f(k)\)，求 \(k\) 的最小值.</p>
+</div>
+
+<!-- ═══════════════ 第 (1) 问 ═══════════════ -->
+<div class="section">
+  <h2><span class="num">1</span> 求 \(a,\;b\)</h2>
+  <span class="part-tag">送分小问 · 4 分</span>
+
+  <p style="margin-top: 8px;">由切点 \((0,\,f(0))\) 在切线 \(y = -2x + 1\) 上：</p>
+  <div class="math-block">\[
+    f(0) = 0\cdot e^0 + a\cdot 0 + b = b = -2\times 0 + 1 = 1
+    \quad\Longrightarrow\quad \boxed{b = 1}
+  \]</div>
+
+  <p>求导：</p>
+  <div class="math-block">\[
+    f'(x) = e^x + x e^x + a = e^x(1 + x) + a
+  \]</div>
+
+  <p>切线斜率为 \(-2\)：</p>
+  <div class="math-block">\[
+    f'(0) = e^0(1 + 0) + a = 1 + a = -2
+    \quad\Longrightarrow\quad \boxed{a = -3}
+  \]</div>
+
+  <div class="callout info">
+    ✅ <strong>答案：</strong>\(a = -3,\; b = 1\)，此时 \(f(x) = x e^x - 3x + 1\).
+  </div>
+</div>
+
+<!-- ═══════════════ 第 (2) 问 ═══════════════ -->
+<div class="section">
+  <h2><span class="num">2</span> 求 \(m\) 的取值范围</h2>
+  <span class="part-tag">中等小问 · 6 分</span>
+
+  <p style="margin-top: 8px;">
+    令 \(\displaystyle \varphi(x) = f(x+m) - f(x) - m\)，
+    需 \(\varphi(x) > 0\) 对 \(\forall\,x > 0\) 恒成立.
+  </p>
+
+  <div class="math-block">\[
+    \begin{aligned}
+    f(x+m) &= (x+m)e^{x+m} - 3(x+m) + 1 \\[2pt]
+    f(x)   &= x e^x - 3x + 1
+    \end{aligned}
+  \]</div>
+
+  <div class="math-block">\[
+    \varphi(x) = (x+m)e^{x+m} - x e^x - 4m
+  \]</div>
+
+  <hr class="fancy">
+
+  <p><strong>积分视角（简化运算）：</strong></p>
+  <p>令 \(\displaystyle h(t) = f'(t) - 1 = e^t(1+t) - 4\)，则：</p>
+  <div class="math-block">\[
+    \varphi(x) = \int_x^{x+m}\! h(t)\,\mathrm{d}t
+  \]</div>
+
+  <p>由 \(h'(t) = e^t(2+t) > 0\) 知 \(h(t)\) 严格递增.</p>
+
+  <p>令 \(\displaystyle H(t) = \int_0^t\! h(s)\,\mathrm{d}s = \bigl[s e^s\bigr]_0^t - 4t = t(e^t - 4)\)，则：</p>
+  <div class="math-block">\[
+    \varphi(x) = H(x+m) - H(x),\qquad
+    \varphi'(x) = h(x+m) - h(x)
+  \]</div>
+
+  <hr class="fancy">
+
+  <p><strong>分类讨论：</strong></p>
+
+  <table style="width:100%; border-collapse:collapse; margin:12px 0; font-size:.93rem;">
+    <tr>
+      <td style="padding:8px 12px; border-bottom:1px solid #eee; vertical-align:top; font-weight:700; width:90px;">\(m = 0\)</td>
+      <td style="padding:8px 12px; border-bottom:1px solid #eee;">\(\varphi(x) \equiv 0\)，不满足 \(>0\). &nbsp;❌</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 12px; border-bottom:1px solid #eee; vertical-align:top; font-weight:700;">\(m > 0\)</td>
+      <td style="padding:8px 12px; border-bottom:1px solid #eee;">
+        \(h(x+m) > h(x)\)  ⇒ \(\varphi'(x) > 0\) ⇒ \(\varphi(x)\) ↗.<br>
+        最小值在 \(x \to 0^+\)：
+        \(\displaystyle \varphi(0) = m(e^m - 4) \ge 0\;\Rightarrow\; e^m \ge 4\;\Rightarrow\; m \ge \ln 4\).
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:8px 12px; vertical-align:top; font-weight:700;">\(m < 0\)</td>
+      <td style="padding:8px 12px;">
+        \(\varphi'(x) < 0\) ⇒ \(\varphi(x)\) ↘.<br>
+        \(\displaystyle \lim_{x\to+\infty}\varphi(x) = -\infty\)，不满足. &nbsp;❌
+      </td>
+    </tr>
+  </table>
+
+  <div class="callout info" style="margin-top: 16px;">
+    ✅ <strong>答案：</strong>\(\displaystyle m \in [\,\ln 4,\; +\infty\,)\)，即 \(m \ge 2\ln 2\).
+  </div>
+</div>
+
+<!-- ═══════════════ 第 (3) 问 ═══════════════ -->
+<div class="section">
+  <h2><span class="num">3</span> 求 \(k\) 的最小值</h2>
+  <span class="part-tag">压轴小问 · 7 分</span>
+
+  <p style="margin-top: 8px;">
+    令 \(\displaystyle \psi(x) = f(k+x) + f(k-x) - 2f(k)\)，
+    需 \(\psi(x) > 0\) 对 \(\forall\,x > 0\) 恒成立.
+  </p>
+
+  <div class="math-block">\[
+    \begin{aligned}
+    \psi(x) &= (k+x)e^{k+x} + (k-x)e^{k-x} - 2k e^k \\[4pt]
+            &= e^k\Bigl[(k+x)e^x + (k-x)e^{-x} - 2k\Bigr] \\[4pt]
+            &= e^k\Bigl[k(e^x + e^{-x}) + x(e^x - e^{-x}) - 2k\Bigr] \\[4pt]
+            &= 2e^k\Bigl[\,k(\cosh x - 1) + x\sinh x\,\Bigr]
+    \end{aligned}
+  \]</div>
+
+  <p>因 \(e^k > 0\)，只需研究：</p>
+  <div class="math-block">\[
+    G(x) = k(\cosh x - 1) + x\sinh x > 0 \quad (\forall\,x > 0)
+  \]</div>
+
+  <hr class="fancy">
+
+  <p><strong>逐阶求导分析：</strong></p>
+  <div class="math-block">\[
+    \begin{aligned}
+    G(0)    &= 0 \\[3pt]
+    G'(x)   &= k\sinh x + \sinh x + x\cosh x = (k+1)\sinh x + x\cosh x \\[3pt]
+    G'(0)   &= 0 \\[3pt]
+    G''(x)  &= (k+1)\cosh x + \cosh x + x\sinh x = (k+2)\cosh x + x\sinh x
+    \end{aligned}
+  \]</div>
+
+  <hr class="fancy">
+
+  <table style="width:100%; border-collapse:collapse; margin:12px 0; font-size:.93rem;">
+    <tr>
+      <td style="padding:8px 12px; border-bottom:1px solid #eee; vertical-align:top; font-weight:700; width:100px;">\(k \ge -2\)</td>
+      <td style="padding:8px 12px; border-bottom:1px solid #eee;">
+        \(k+2 \ge 0\)，\(\cosh x > 0\)，\(x\sinh x \ge 0\) ⇒ \(G''(x) > 0\)（\(x>0\)）.<br>
+        ⇒ \(G'(x)\) 严格 ↗，\(G'(0)=0\) ⇒ \(G'(x) > 0\)（\(x>0\)）.<br>
+        ⇒ \(G(x)\) 严格 ↗，\(G(0)=0\) ⇒ \(G(x) > 0\)（\(x>0\)）. &nbsp;✅
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:8px 12px; vertical-align:top; font-weight:700;">\(k < -2\)</td>
+      <td style="padding:8px 12px;">
+        \(G''(0) = k + 2 < 0\)，在 \(x=0\) 附近 \(G''(x) < 0\)，<br>
+        ⇒ \(G'(x) < 0\)，\(G(x) < 0\)，不满足. &nbsp;❌
+      </td>
+    </tr>
+  </table>
+
+  <div class="callout info" style="margin-top: 16px;">
+    ✅ <strong>答案：</strong>\(k\) 的取值范围为 \([-2,\,+\infty)\)，最小值为 \(\displaystyle k_{\min} = -2\).
+  </div>
+</div>
+
+<!-- ═══════════════ 答案汇总 ═══════════════ -->
+<div class="summary">
+  <h3>📋 答案汇总</h3>
+  <table>
+    <thead>
+      <tr><th style="width:12%;">小题</th><th style="width:18%;">分值</th><th>答案</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>(1)</td><td>4 分</td><td>\(a = -3,\;\; b = 1\)</td></tr>
+      <tr><td>(2)</td><td>6 分</td><td>\(m \in [\,\ln 4,\; +\infty\,)\)</td></tr>
+      <tr><td>(3)</td><td>7 分</td><td>\(k_{\min} = -2\)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- .paper -->
+
+</body>
+</html>
